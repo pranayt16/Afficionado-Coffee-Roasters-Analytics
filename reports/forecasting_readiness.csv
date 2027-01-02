@@ -1,0 +1,2 @@
+evaluation_status,reason,impact,available_analysis
+NOT PERFORMED,The supplied dataset contains year and time-of-day only; it has no transaction_date or complete timestamp.,"Daily/store forecasting, chronological train-test splitting, rolling validation, forecast intervals and forecast accuracy cannot be validated from this file.","Historical hour-of-day, store, category, product, quantity and revenue analysis."
