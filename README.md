@@ -2,6 +2,19 @@
 
 An interactive Streamlit dashboard and Python analysis pipeline for exploring transaction-level sales, store performance, product mix and hourly demand at Afficionado Coffee Roasters.
 
+## 🚀 Live Dashboard
+
+[**Open Live Dashboard →**](https://afficionado-coffee-roasters-analytics-sve2ocj5xc3shdk8uh6w8v.streamlit.app/)
+
+## 🛠️ Tech Stack
+
+- **Language:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Visualization:** Plotly
+- **Dashboard:** Streamlit
+- **Tools:** VS Code, Git, GitHub
+
+
 ## Project scope
 
 The supplied workbook contains 149,116 transaction records and 11 fields. It includes a year field (`2025`) and time of day (`transaction_time`), but **does not include a transaction date**. Consequently, this repository reports historical patterns and forecasting-data readiness. It does not claim validated tomorrow/next-week forecasts, forecast accuracy, prediction intervals or chronological model comparisons.
