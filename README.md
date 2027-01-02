@@ -108,3 +108,17 @@ Data Analytics · Python · Business Intelligence
 ## Repository
 
 https://github.com/pranayt16/Afficionado-Coffee-Roasters-Analytics
+
+## Dashboard Screenshots
+
+### Business Overview
+![Business Overview](screenshots/overview.png)
+
+### Hourly Demand
+![Hourly Demand](screenshots/hourly-demand.png)
+
+### Store Revenue
+![Store Revenue](screenshots/store-revenue.png)
+
+### Product Category Performance
+![Product Category Performance](screenshots/category-performance.png)
