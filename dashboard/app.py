@@ -391,15 +391,10 @@ p, label, li {{
     border-radius: 10px;
 }}
 
-@media (prefers-reduced-motion: no-preference) {{
-    .block-container {{
-        animation: pageIn .35s ease-out;
-    }}
-
-    @keyframes pageIn {{
-        from {{ opacity: 0; transform: translateY(5px); }}
-        to {{ opacity: 1; transform: translateY(0); }}
-    }}
+.block-container {{
+    opacity: 1;
+    transform: none;
+    animation: none !important;
 }}
 
 @media (max-width: 768px) {{
