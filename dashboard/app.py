@@ -58,7 +58,18 @@ THEMES = {
 
 @st.cache_data(show_spinner=False)
 def load_data(path):
-    return pd.read_excel(path)
+    data = pd.read_excel(path)
+    data["revenue"] = data["transaction_qty"] * data["unit_price"]
+    data["hour"] = pd.to_datetime(
+        data["transaction_time"].astype(str),
+        format="%H:%M:%S",
+        errors="coerce"
+    ).dt.hour
+    data = data.dropna(
+        subset=["hour", "revenue", "transaction_qty"]
+    ).copy()
+    data["hour"] = data["hour"].astype(int)
+    return data
 
 if not FILE_PATH.exists():
     st.error(f"Dataset not found: {FILE_PATH}")
@@ -81,20 +92,6 @@ missing = [c for c in required_columns if c not in df.columns]
 if missing:
     st.error(f"Missing dataset columns: {', '.join(missing)}")
     st.stop()
-
-df["revenue"] = df["transaction_qty"] * df["unit_price"]
-
-df["hour"] = pd.to_datetime(
-    df["transaction_time"].astype(str),
-    format="%H:%M:%S",
-    errors="coerce"
-).dt.hour
-
-df = df.dropna(
-    subset=["hour", "revenue", "transaction_qty"]
-).copy()
-
-df["hour"] = df["hour"].astype(int)
 
 st.sidebar.markdown("""
 <div class="brand">
@@ -453,7 +450,7 @@ def style_chart(fig, title=None, height=420):
             font=dict(color=TEXT),
             bgcolor="rgba(0,0,0,0)"
         ),
-        transition=dict(duration=350, easing="cubic-in-out")
+        transition=dict(duration=0)
     )
     return fig
 
